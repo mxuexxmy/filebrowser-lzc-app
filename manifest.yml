@@ -1,0 +1,24 @@
+lzc-sdk-version: "0.1"
+name: File Browser
+package: xyz.mxue.filebrowser
+version: 0.0.1
+description: File Browser
+  提供指定目录内的文件管理界面，可用于上传、删除、预览、重命名和编辑文件。它允许创建多个用户，每个用户可以拥有自己的目录。它可以用作独立应用程序。
+homepage: https://github.com/filebrowser/filebrowser
+author: filebrowser
+application:
+  subdomain: filebrowser
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://filebrowser.xyz.mxue.filebrowser.lzcapp:80/
+services:
+  filebrowser:
+    image: registry.lazycat.cloud/mxuexxmy/filebrowser/filebrowser:66b9cde27042b594
+    binds:
+      - /lzcapp/var/srv:/srv
+      - /lzcapp/var/database.db:/database.db
+      - /lzcapp/var/.filebrowser.json:/.filebrowser.json
